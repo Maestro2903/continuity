@@ -1,0 +1,31 @@
+# Rust build artifacts
+linux/target/
+**/*.rs.bk
+
+# Android / Gradle build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.apk
+*.aab
+
+# Scratch / logs / editor files
+scratch/
+*.log
+.DS_Store
+
+# Local build outputs
+dist/
+
+# Secrets never go into git
+.env
+.env.*
+!.env.example
+
+# Report build outputs
+docs/report/typeset/gen/
+docs/report/typeset/diagrams/
+__pycache__/

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package continuity;
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+message ErrorResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+message DeviceInfo {
+  string device_id = 1;
+  string model = 2;
+  string os_version = 3;
+  int32 api_level = 4;
+}

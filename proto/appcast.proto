@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package continuity;
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+// Milestone 2: VirtualDisplay + MediaCodec app streaming control
+message StartAppRequest {
+  string package_name = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int32 dpi = 4;
+  int32 fps = 5;
+  string video_codec = 6;
+}
+
+message StartAppResponse {
+  bool ok = 1;
+  int32 display_id = 2;
+  int32 stream_port = 3;
+  string error = 4;
+  string negotiated_codec = 5;
+  int32 audio_port = 6;
+  string negotiated_audio_codec = 7;
+  string stream_token = 8;
+}
+
+message StopAppRequest {
+  int32 display_id = 1;
+}
+
+message StopAppResponse {
+  bool ok = 1;
+}
+
+message ResizeAppRequest {
+  int32 display_id = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int32 dpi = 4;
+}
+
+message ResizeAppResponse {
+  bool ok = 1;
+  string error = 2;
+  int32 display_id = 3;
+}

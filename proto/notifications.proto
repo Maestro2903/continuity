@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package continuity;
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+// Milestone 3: NotificationSync
+message NotificationItem {
+  string key = 1;
+  string package_name = 2;
+  string app_label = 3;
+  string title = 4;
+  string text = 5;
+  int64 post_time_ms = 6;
+}
+
+message NotificationPosted {
+  NotificationItem notification = 1;
+}
+
+message NotificationRemoved {
+  string key = 1;
+}

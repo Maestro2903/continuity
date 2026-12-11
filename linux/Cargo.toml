@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "continuityd",
+    "continuity-cli",
+    "continuity-viewer",
+    "continuity-quic-android",
+]
+
+[profile.dev.package.continuity-viewer]
+opt-level = 3
+
+[profile.dev.package.continuityd]
+opt-level = 3
+
+[profile.dev.package.quinn]
+opt-level = 3
+
+[profile.dev.package.quinn-proto]
+opt-level = 3
+
+[profile.dev.package.openh264]
+opt-level = 3

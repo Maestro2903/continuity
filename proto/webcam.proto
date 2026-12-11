@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package continuity;
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+enum CameraLens {
+  CAMERA_LENS_BACK = 0;
+  CAMERA_LENS_FRONT = 1;
+}
+
+message StartWebcamRequest {
+  CameraLens lens = 1;
+  int32 width = 2;
+  int32 height = 3;
+  int32 fps = 4;
+  bool enable_mic = 5;
+  string video_codec = 6;
+}
+
+message StartWebcamResponse {
+  bool ok = 1;
+  string error = 2;
+  int32 width = 3;
+  int32 height = 4;
+  int32 fps = 5;
+  bool mic_enabled = 6;
+  string video_codec = 7;
+}
+
+message StopWebcamRequest {}
+
+message StopWebcamResponse {
+  bool ok = 1;
+}
+
+message SwitchCameraLensRequest {
+  CameraLens lens = 1;
+}
+
+message SetTorchRequest {
+  bool enabled = 1;
+}
+
+message WebcamActionResponse {
+  bool ok = 1;
+  string error = 2;
+}

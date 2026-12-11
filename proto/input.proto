@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package continuity;
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+// Milestone 2: VirtualTouchscreen / VirtualKeyboard input events
+enum TouchAction {
+  TOUCH_ACTION_UNSPECIFIED = 0;
+  TOUCH_ACTION_DOWN = 1;
+  TOUCH_ACTION_MOVE = 2;
+  TOUCH_ACTION_UP = 3;
+  TOUCH_ACTION_CANCEL = 4;
+}
+
+message TouchEvent {
+  int32 display_id = 1;
+  int32 pointer_id = 2;
+  TouchAction action = 3;
+  float x = 4;
+  float y = 5;
+  float pressure = 6;
+}
+
+message KeyEvent {
+  int32 display_id = 1;
+  int32 key_code = 2;
+  bool down = 3;
+}
+
+message ScrollEvent {
+  int32 display_id = 1;
+  float x_axis = 2;
+  float y_axis = 3;
+}
+
+message MouseMoveEvent {
+  int32 display_id = 1;
+  float dx = 2;
+  float dy = 3;
+}
+
+message MouseButtonEvent {
+  int32 display_id = 1;
+  int32 button_code = 2;
+  bool down = 3;
+}
+
+message FocusDisplayEvent {
+  int32 display_id = 1;
+}

@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package continuity;
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+message FsEntry {
+  string name = 1;
+  bool is_dir = 2;
+  uint64 size = 3;
+  int64 mtime_sec = 4;
+  uint32 mode = 5;
+}
+
+message FsStatReq {
+  string path = 1;
+}
+
+message FsReadDirReq {
+  string path = 1;
+}
+
+message FsReadReq {
+  string path = 1;
+  uint64 offset = 2;
+  uint32 len = 3;
+}
+
+message FsWriteReq {
+  string path = 1;
+  uint64 offset = 2;
+  bytes data = 3;
+  bool create = 4;
+  bool truncate = 5;
+}
+
+message FsMkdirReq {
+  string path = 1;
+}
+
+message FsUnlinkReq {
+  string path = 1;
+}
+
+message FsRenameReq {
+  string from_path = 1;
+  string to_path = 2;
+}
+
+message FsTruncateReq {
+  string path = 1;
+  uint64 size = 2;
+}
+
+message FsRequest {
+  oneof op {
+    FsStatReq stat = 1;
+    FsReadDirReq read_dir = 2;
+    FsReadReq read = 3;
+    FsWriteReq write = 4;
+    FsMkdirReq mkdir = 5;
+    FsUnlinkReq unlink = 6;
+    FsRenameReq rename = 7;
+    FsTruncateReq truncate = 8;
+  }
+}
+
+message FsResponse {
+  int32 errno_code = 1;
+  string error = 2;
+  FsEntry entry = 3;
+  repeated FsEntry entries = 4;
+  bytes data = 5;
+  uint32 written = 6;
+}

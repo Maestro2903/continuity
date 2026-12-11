@@ -1,0 +1,14 @@
+[Unit]
+Description=ProjectContinuity daemon (phone link)
+After=graphical-session.target network-online.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/continuityd
+Restart=on-failure
+RestartSec=3
+# Haswell and older Intel GPUs need the i965 VA-API driver; harmless elsewhere if unset.
+Environment=RUST_LOG=continuityd=info
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package continuity;
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+// Rich Clipboard & URL Handoff
+message ClipboardUpdate {
+  string text = 1;
+  int64 timestamp_ms = 2;
+  string mime_type = 3; // "text/plain", "text/html", "image/png", "image/jpeg", "image/webp"
+  bytes data = 4;       // binary image payload (capped at 16 MB)
+  string html_text = 5; // HTML payload alongside plain-text in field 1
+}
+
+message OpenUrlRequest {
+  string url = 1;
+}
+
+// File Handoff (STREAM_FILE = 0x06)
+message FileTransferHeader {
+  string transfer_id = 1;
+  string file_name = 2;
+  string mime_type = 3;
+  uint64 size_bytes = 4;
+  bytes sha256 = 5;
+}
+
+message FileTransferAck {
+  string transfer_id = 1;
+  bool ok = 2;
+  string saved_path = 3;
+  string error = 4;
+}

@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package continuity;
+
+import "common.proto";
+import "devicelink.proto";
+import "appcast.proto";
+import "input.proto";
+import "notifications.proto";
+import "handoff.proto";
+import "webcam.proto";
+
+option java_package = "com.continuity.proto";
+option java_multiple_files = true;
+
+message Envelope {
+  uint64 request_id = 1;
+  oneof payload {
+    ErrorResponse error = 2;
+    PairRequest pair_request = 3;
+    PairResponse pair_response = 4;
+    CapabilitiesRequest capabilities_request = 5;
+    CapabilitiesResponse capabilities_response = 6;
+    DeviceStatusRequest device_status_request = 7;
+    DeviceStatusResponse device_status_response = 8;
+    AppListRequest app_list_request = 9;
+    AppListResponse app_list_response = 10;
+    StartAppRequest start_app_request = 11;
+    StartAppResponse start_app_response = 12;
+    StopAppRequest stop_app_request = 13;
+    StopAppResponse stop_app_response = 14;
+    TouchEvent touch_event = 15;
+    KeyEvent key_event = 16;
+    NotificationPosted notification_posted = 17;
+    NotificationRemoved notification_removed = 18;
+    ClipboardUpdate clipboard_update = 19;
+    OpenUrlRequest open_url_request = 20;
+    ResizeAppRequest resize_app_request = 21;
+    ResizeAppResponse resize_app_response = 22;
+    ScrollEvent scroll_event = 23;
+    MouseMoveEvent mouse_move_event = 24;
+    MouseButtonEvent mouse_button_event = 25;
+    FocusDisplayEvent focus_display_event = 26;
+    QuickActionRequest quick_action_request = 27;
+    QuickActionResponse quick_action_response = 28;
+    StartWebcamRequest start_webcam_request = 29;
+    StartWebcamResponse start_webcam_response = 30;
+    StopWebcamRequest stop_webcam_request = 31;
+    StopWebcamResponse stop_webcam_response = 32;
+    SwitchCameraLensRequest switch_camera_lens_request = 33;
+    SetTorchRequest set_torch_request = 34;
+    WebcamActionResponse webcam_action_response = 35;
+  }
+}
